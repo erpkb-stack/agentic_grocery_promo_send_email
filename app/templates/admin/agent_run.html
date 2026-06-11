@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Agent Run – Spice & Rice{% endblock %}
+{% block page_title %}🤖 Agent Run Detail{% endblock %}
+{% block topbar_actions %}
+  <a href="/agent" class="btn-secondary">← Back</a>
+{% endblock %}
+
+{% block content %}
+<section class="form-card" style="margin-bottom:24px;">
+  <div class="form-grid">
+    <div><strong>Run ID:</strong> <code>{{ run.run_id }}</code></div>
+    <div><strong>Status:</strong> <span class="badge badge-{{ run.status }}">{{ run.status }}</span></div>
+    <div><strong>Mode:</strong> {{ run.mode }}</div>
+    <div><strong>Triggered By:</strong> {{ run.triggered_by }}</div>
+    <div><strong>Tokens Used:</strong> {{ run.total_tokens_used }}</div>
+    <div><strong>Started:</strong> {{ run.started_at }}</div>
+  </div>
+  {% if run.final_summary %}
+  <div style="margin-top:20px;">
+    <strong>Final Summary:</strong>
+    <div class="copilot-result" style="display:block;margin-top:8px;">{{ run.final_summary }}</div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="table-section">
+  <h2>Tool Call Chain ({{ logs|length }} steps)</h2>
+  {% for log in logs %}
+  <div class="agent-step">
+    <div class="step-header">
+      <span class="step-number">Step {{ log.step_number }}</span>
+      <span class="tool-name">🔧 {{ log.tool_name }}</span>
+    </div>
+    {% if log.reasoning_text %}
+    <div class="step-reasoning">💭 {{ log.reasoning_text }}</div>
+    {% endif %}
+    <div class="step-io">
+      <div><strong>Input:</strong> <code>{{ log.tool_input | tojson }}</code></div>
+      <div><strong>Output:</strong> <code>{{ log.tool_output | tojson(indent=2) }}</code></div>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty-row">No tool call logs for this run.</p>
+  {% endfor %}
+</section>
+{% endblock %}

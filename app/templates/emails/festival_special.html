@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
+<body style="margin:0;padding:0;background:#1a0a2e;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#1a0a2e;padding:20px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;">
+
+        <!-- Festival Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#6c3483,#d4ac0d,#e74c3c);padding:40px;text-align:center;">
+            <div style="font-size:48px;">{{ festival_emoji }}</div>
+            <h1 style="color:#fff;margin:10px 0 4px;font-size:30px;text-shadow:0 2px 4px rgba(0,0,0,.3);">{{ festival_name }} Mubarak! 🎊</h1>
+            <p style="color:rgba(255,255,255,.9);margin:0;font-size:15px;">{{ festival_significance }}</p>
+          </td>
+        </tr>
+
+        <!-- Personal Greeting -->
+        <tr>
+          <td style="padding:32px 40px 16px;background:#fffde7;">
+            <p style="font-size:20px;color:#4a235a;margin:0 0 8px;font-weight:600;">{{ greeting }}, {{ first_name }}! ✨</p>
+            <p style="color:#555;font-size:15px;margin:0;">{{ festival_message }}</p>
+          </td>
+        </tr>
+
+        <!-- Promo -->
+        <tr>
+          <td style="padding:16px 40px;background:#fffde7;">
+            <div style="background:#fff;border:3px solid #d4ac0d;border-radius:12px;padding:20px;text-align:center;">
+              <p style="margin:0 0 4px;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:2px;">Festival Special Code</p>
+              <span style="font-size:32px;font-weight:900;color:#6c3483;letter-spacing:6px;">{{ promo_code }}</span>
+              <p style="margin:8px 0 0;color:#c0392b;font-weight:600;">{{ promo_description }}</p>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Products -->
+        <tr>
+          <td style="padding:24px 40px;">
+            <h2 style="color:#4a235a;margin:0 0 16px;font-size:18px;">🎁 Festival Essentials</h2>
+            {% for product in products %}
+            <div style="display:flex;border:1px solid #eee;border-radius:10px;margin-bottom:12px;overflow:hidden;">
+              <div style="width:90px;background:#f9e8ff;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;">{{ product.emoji or "🍛" }}</div>
+              <div style="padding:12px 16px;flex:1;">
+                <p style="font-weight:700;color:#2c3e50;margin:0 0 4px;">{{ product.name }}</p>
+                {% if product.name_hindi %}<p style="color:#888;font-size:12px;margin:0 0 6px;">{{ product.name_hindi }}</p>{% endif %}
+                <span style="color:#c0392b;font-weight:700;font-size:16px;">${{ product.sale_price or product.price }}</span>
+                {% if product.sale_price %}<s style="color:#aaa;font-size:13px;margin-left:8px;">${{ product.price }}</s>{% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </td>
+        </tr>
+
+        <!-- CTAs -->
+        <tr>
+          <td style="padding:0 40px 32px;text-align:center;">
+            <a href="{{ store_website }}/order?promo={{ promo_code }}" style="display:inline-block;background:linear-gradient(135deg,#6c3483,#e74c3c);color:#fff;text-decoration:none;padding:16px 36px;border-radius:30px;font-weight:700;font-size:15px;margin:0 6px 10px;">🛒 Order Online</a>
+            <a href="{{ store_website }}/pickup" style="display:inline-block;background:#d4ac0d;color:#fff;text-decoration:none;padding:16px 36px;border-radius:30px;font-weight:700;font-size:15px;margin:0 6px 10px;">🏪 Schedule Pickup</a>
+            <p style="color:#27ae60;font-size:13px;margin:10px 0 0;">Free delivery over ${{ free_delivery_threshold }} • Same-day pickup available</p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#4a235a;padding:24px 40px;text-align:center;">
+            <p style="color:#e8d5ff;font-size:13px;margin:0 0 6px;">{{ store_name }}</p>
+            <p style="color:#c9a0dc;font-size:12px;margin:0;">{{ store_address }} | {{ store_phone }}</p>
+            <p style="margin:10px 0 0;"><a href="{{ unsubscribe_url }}" style="color:#9b59b6;font-size:11px;">Unsubscribe</a></p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

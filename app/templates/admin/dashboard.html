@@ -1,0 +1,110 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard – Spice & Rice{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block topbar_actions %}
+  <div class="agent-toggle">
+    <span>🤖 AutoPilot</span>
+    <label class="switch">
+      <input type="checkbox" id="autopilot-toggle"/>
+      <span class="slider"></span>
+    </label>
+  </div>
+{% endblock %}
+
+{% block content %}
+<!-- Stat cards -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <div class="stat-value">{{ stats.total_customers }}</div>
+    <div class="stat-label">Subscribed Customers</div>
+  </div>
+  <div class="stat-card highlight">
+    <div class="stat-icon">🏷️</div>
+    <div class="stat-value">{{ stats.active_promotions }}</div>
+    <div class="stat-label">Active Promotions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📧</div>
+    <div class="stat-value">{{ stats.campaigns_this_month }}</div>
+    <div class="stat-label">Campaigns Sent</div>
+  </div>
+  <div class="stat-card ai-card">
+    <div class="stat-icon">🤖</div>
+    <div class="stat-value">{{ stats.pending_ai_recommendations }}</div>
+    <div class="stat-label">Pending AI Suggestions</div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<section class="quick-actions">
+  <h2>Quick Actions</h2>
+  <div class="action-row">
+    <button class="btn-primary" onclick="runAgent()">🤖 Run AI Agent Now</button>
+    <a class="btn-secondary" href="/campaigns/new">📧 Create Campaign</a>
+    <a class="btn-secondary" href="/promotions/new">🏷️ New Promotion</a>
+    <a class="btn-secondary" href="/products/new">➕ Add Product</a>
+  </div>
+</section>
+
+<!-- AI Co-Pilot -->
+<section class="copilot-box">
+  <h2>🤖 Ask the AI Agent</h2>
+  <p>Describe your goal and let the AI plan the campaign for you.</p>
+  <div class="copilot-input-row">
+    <input type="text" id="copilot-input" placeholder='e.g. "Clear excess Besan stock before Karva Chauth"'/>
+    <button class="btn-primary" onclick="askCopilot()">Get Suggestions</button>
+  </div>
+  <div id="copilot-result" class="copilot-result hidden"></div>
+</section>
+
+<!-- Recent Campaigns -->
+<section class="table-section">
+  <div class="section-header">
+    <h2>Recent Campaigns</h2>
+    <a href="/campaigns" class="btn-link">View all →</a>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Subject</th><th>Status</th><th>Sent</th><th>Opened</th><th>Open %</th><th>AI?</th></tr></thead>
+    <tbody>
+      {% for c in recent_campaigns %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.subject }}</td>
+        <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td>
+        <td>{{ c.total_sent }}</td>
+        <td>{{ c.total_opened }}</td>
+        <td>{{ ((c.total_opened / c.total_sent * 100)|round(1)) if c.total_sent else 0 }}%</td>
+        <td>{{ "🤖" if c.ai_generated else "👤" }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="empty-row">No campaigns yet — <a href="/campaigns/new">create one</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- Agent Runs -->
+<section class="table-section">
+  <div class="section-header">
+    <h2>🤖 Recent Agent Runs</h2>
+    <a href="/agent" class="btn-link">View all →</a>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Run ID</th><th>Triggered By</th><th>Status</th><th>Tokens</th><th>Started</th></tr></thead>
+    <tbody>
+      {% for r in agent_runs %}
+      <tr>
+        <td><a href="/agent/run/{{ r.run_id }}">{{ r.run_id[:8] }}…</a></td>
+        <td>{{ r.triggered_by }}</td>
+        <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+        <td>{{ r.total_tokens_used }}</td>
+        <td>{{ r.started_at.strftime('%b %d %H:%M') if r.started_at else '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="empty-row">No agent runs yet — <a href="/agent">go to AI Agent</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

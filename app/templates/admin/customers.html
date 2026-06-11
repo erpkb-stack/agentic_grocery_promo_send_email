@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% block title %}Customers – Spice & Rice{% endblock %}
+{% block page_title %}👥 Customers{% endblock %}
+{% block topbar_actions %}
+  <button class="btn-secondary" onclick="document.getElementById('csv-upload').click()">📥 Import CSV</button>
+  <input type="file" id="csv-upload" accept=".csv" style="display:none" onchange="importCSV(this)"/>
+{% endblock %}
+
+{% block content %}
+<section class="table-section">
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Language</th><th>Preference</th><th>Zip</th><th>Subscribed</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td><strong>{{ c.first_name }} {{ c.last_name }}</strong></td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.preferred_language }}</td>
+        <td><span class="badge badge-scheduled">{{ c.order_preference }}</span></td>
+        <td>{{ c.zip_code }}</td>
+        <td>
+          {% if c.subscribed %}
+            <span class="badge badge-sent">✅ Yes</span>
+          {% else %}
+            <span class="badge badge-failed">❌ No</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if c.subscribed %}
+          <button class="btn-sm btn-secondary" onclick="unsubscribe({{ c.id }})">Unsubscribe</button>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="empty-row">No customers yet — import a CSV to get started</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function unsubscribe(id) {
+  if (!confirm('Unsubscribe this customer?')) return;
+  await fetch(`/api/customers/${id}/unsubscribe`, { method: 'PUT' });
+  location.reload();
+}
+async function importCSV(input) {
+  const fd = new FormData();
+  fd.append('file', input.files[0]);
+  const res = await fetch('/api/customers/import', { method: 'POST', body: fd });
+  const data = await res.json();
+  alert(`✅ Imported ${data.imported} customers`);
+  location.reload();
+}
+</script>
+{% endblock %}

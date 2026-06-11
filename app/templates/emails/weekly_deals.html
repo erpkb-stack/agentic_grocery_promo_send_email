@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f0eb;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f0eb;padding:20px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#c0392b,#e67e22);padding:32px 40px;text-align:center;">
+            <div style="font-size:32px;margin-bottom:6px;">🌶️</div>
+            <h1 style="color:#fff;margin:0;font-size:26px;font-weight:700;">{{ store_name }}</h1>
+            <p style="color:rgba(255,255,255,.85);margin:6px 0 0;font-size:14px;">{{ store_address }}</p>
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td style="padding:32px 40px 16px;">
+            <p style="font-size:18px;color:#2c3e50;margin:0;">{{ greeting }}, <strong>{{ first_name }}</strong>! 🙏</p>
+            <p style="font-size:15px;color:#555;margin:10px 0 0;">{{ intro_text }}</p>
+          </td>
+        </tr>
+
+        <!-- Promo Code Banner -->
+        {% if promo_code %}
+        <tr>
+          <td style="padding:0 40px 24px;">
+            <div style="background:#fff8e1;border:2px dashed #f39c12;border-radius:10px;padding:16px 24px;text-align:center;">
+              <p style="margin:0 0 6px;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:1px;">Use code at checkout</p>
+              <span style="font-size:28px;font-weight:800;color:#c0392b;letter-spacing:4px;">{{ promo_code }}</span>
+              <p style="margin:8px 0 0;font-size:13px;color:#555;">{{ promo_description }}</p>
+            </div>
+          </td>
+        </tr>
+        {% endif %}
+
+        <!-- Products Grid -->
+        <tr>
+          <td style="padding:0 40px 24px;">
+            <h2 style="color:#2c3e50;font-size:18px;margin:0 0 16px;">🛒 This Week's Deals</h2>
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                {% for product in products %}
+                {% if loop.index is odd %}<tr>{% endif %}
+                <td width="48%" style="padding:8px;vertical-align:top;">
+                  <div style="border:1px solid #eee;border-radius:10px;overflow:hidden;text-align:center;">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width:100%;height:160px;object-fit:cover;"/>
+                    {% else %}
+                    <div style="width:100%;height:160px;background:#f9f0e6;display:flex;align-items:center;justify-content:center;font-size:48px;">🥘</div>
+                    {% endif %}
+                    <div style="padding:12px;">
+                      <p style="font-weight:700;color:#2c3e50;margin:0 0 4px;font-size:14px;">{{ product.name }}</p>
+                      <p style="color:#888;font-size:12px;margin:0 0 8px;">{{ product.unit }}</p>
+                      {% if product.sale_price %}
+                      <p style="margin:0;">
+                        <s style="color:#aaa;font-size:13px;">${{ product.price }}</s>
+                        <span style="color:#c0392b;font-weight:700;font-size:18px;margin-left:6px;">${{ product.sale_price }}</span>
+                      </p>
+                      <span style="background:#27ae60;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;">SAVE {{ product.savings }}</span>
+                      {% else %}
+                      <p style="color:#c0392b;font-weight:700;font-size:18px;margin:0;">${{ product.price }}</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </td>
+                {% if loop.index is even or loop.last %}</tr>{% endif %}
+                {% endfor %}
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- CTA Buttons -->
+        <tr>
+          <td style="padding:0 40px 32px;text-align:center;">
+            <a href="{{ store_website }}/order?promo={{ promo_code }}" style="display:inline-block;background:#c0392b;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:700;font-size:15px;margin:0 8px 12px;">🛒 Order Online</a>
+            <a href="{{ store_website }}/pickup?promo={{ promo_code }}" style="display:inline-block;background:#e67e22;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:700;font-size:15px;margin:0 8px 12px;">🏪 Schedule Pickup</a>
+            <p style="color:#27ae60;font-size:13px;margin:12px 0 0;">✅ Free delivery on orders over ${{ free_delivery_threshold }} | Same-day pickup available</p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#2c3e50;padding:24px 40px;text-align:center;">
+            <p style="color:#fff;font-size:13px;margin:0 0 8px;">{{ store_name }} | {{ store_address }}</p>
+            <p style="color:#aaa;font-size:12px;margin:0;">
+              📞 {{ store_phone }} | 🌐 <a href="{{ store_website }}" style="color:#e67e22;">{{ store_website }}</a>
+            </p>
+            <p style="margin:12px 0 0;">
+              <a href="{{ unsubscribe_url }}" style="color:#aaa;font-size:11px;">Unsubscribe</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <title>Memorial Day Sale – Spice & Rice Indian Grocery</title>
+  <style>
+    /* ── Reset ── */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; background-color: #f5f0eb; font-family: Arial, Helvetica, sans-serif; }
+
+    /* ── Wrapper ── */
+    .email-wrapper { width: 100%; background-color: #f5f0eb; padding: 28px 0; }
+    .email-container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; }
+
+    /* ── Flag strip ── */
+    .flag-strip { height: 6px; display: flex; }
+    .flag-red   { background: #B91C1C; flex: 1; }
+    .flag-white { background: #ffffff; flex: 1; }
+    .flag-blue  { background: #1D4ED8; flex: 1; }
+
+    /* ── Header ── */
+    .header { background-color: #B91C1C; padding: 32px 40px 24px; text-align: center; }
+    .header-logo { font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; margin: 0 0 4px; }
+    .header-sub  { font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; }
+
+    /* ── Hero ── */
+    .hero { background-color: #7F1D1D; padding: 30px 40px 36px; text-align: center; }
+    .hero-badge {
+      display: inline-block;
+      background-color: #FEF2F2;
+      color: #7F1D1D;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero-headline { font-size: 32px; font-weight: 700; color: #ffffff; margin: 0 0 10px; line-height: 1.2; }
+    .hero-subline  { font-size: 15px; color: rgba(255,255,255,0.82); margin: 0 0 22px; }
+    .hero-discount {
+      display: inline-block;
+      background-color: #FBBF24;
+      color: #78350F;
+      font-size: 30px;
+      font-weight: 800;
+      padding: 12px 36px;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Body ── */
+    .body { padding: 32px 40px; }
+    .greeting { font-size: 16px; color: #2c3e50; margin: 0 0 8px; }
+    .intro { font-size: 14px; color: #555555; line-height: 1.75; margin: 0 0 28px; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999999;
+      margin: 0 0 14px;
+    }
+
+    /* ── Product grid ── */
+    .product-grid { width: 100%; border-collapse: separate; border-spacing: 10px; margin: 0 -10px 20px; }
+    .product-cell {
+      width: 50%;
+      vertical-align: top;
+      background-color: #fafafa;
+      border: 1px solid #eeeeee;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .product-emoji { font-size: 30px; display: block; margin-bottom: 8px; }
+    .product-name  { font-size: 13px; font-weight: 700; color: #2c3e50; margin: 0 0 2px; }
+    .product-cat   { font-size: 11px; color: #aaaaaa; margin: 0 0 10px; }
+    .product-orig  { font-size: 13px; color: #aaaaaa; text-decoration: line-through; margin: 0 6px 0 0; }
+    .product-sale  { font-size: 18px; font-weight: 700; color: #B91C1C; }
+    .product-savings {
+      display: inline-block;
+      background-color: #FEF2F2;
+      color: #9B1C1C;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 4px;
+    }
+
+    /* ── Promo code box ── */
+    .promo-box {
+      background-color: #fff8e1;
+      border: 2px dashed #FBBF24;
+      border-radius: 10px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .promo-label { font-size: 12px; color: #888888; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px; }
+    .promo-code  { font-size: 30px; font-weight: 800; color: #B91C1C; letter-spacing: 6px; margin: 0 0 8px; font-family: 'Courier New', Courier, monospace; }
+    .promo-note  { font-size: 12px; color: #777777; margin: 0; }
+
+    /* ── CTA buttons ── */
+    .cta-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+    .cta-primary {
+      display: block;
+      background-color: #B91C1C;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      padding: 14px 20px;
+      border-radius: 8px;
+    }
+    .cta-secondary {
+      display: block;
+      background-color: #ffffff;
+      color: #B91C1C;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: 8px;
+      border: 2px solid #B91C1C;
+    }
+
+    /* ── Info blocks ── */
+    .info-table { width: 100%; border-collapse: separate; border-spacing: 10px; margin: 0 -10px 28px; }
+    .info-cell {
+      width: 33%;
+      vertical-align: top;
+      background-color: #fafafa;
+      border: 1px solid #eeeeee;
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .info-icon  { font-size: 22px; display: block; margin-bottom: 6px; }
+    .info-title { font-size: 12px; font-weight: 700; color: #2c3e50; margin: 0 0 2px; }
+    .info-sub   { font-size: 11px; color: #aaaaaa; margin: 0; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid #eeeeee; margin: 0 0 20px; }
+
+    /* ── Closing ── */
+    .closing { font-size: 13px; color: #aaaaaa; text-align: center; margin: 0; }
+
+    /* ── Footer ── */
+    .footer { background-color: #f9f5f2; border-top: 1px solid #eeeeee; padding: 24px 40px; }
+    .footer-store { font-size: 14px; font-weight: 700; color: #2c3e50; margin: 0 0 4px; }
+    .footer-addr  { font-size: 12px; color: #999999; margin: 0 0 14px; }
+    .footer-links { margin: 0 0 12px; }
+    .footer-links a { font-size: 12px; color: #777777; text-decoration: none; margin-right: 16px; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-unsub { font-size: 11px; color: #bbbbbb; margin: 0; }
+    .footer-unsub a { color: #bbbbbb; }
+
+    /* ── Responsive ── */
+    @media only screen and (max-width: 620px) {
+      .email-container { border-radius: 0 !important; }
+      .body, .header, .hero, .footer { padding-left: 20px !important; padding-right: 20px !important; }
+      .hero-headline { font-size: 24px !important; }
+      .hero-discount { font-size: 22px !important; padding: 10px 24px !important; }
+      .product-grid, .info-table { border-spacing: 6px !important; }
+      .product-cell, .info-cell { display: block !important; width: 100% !important; margin-bottom: 10px; }
+      .cta-table td { display: block !important; width: 100% !important; padding-bottom: 10px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+  <div class="email-container">
+
+    <!-- Flag strip -->
+    <div class="flag-strip">
+      <div class="flag-red"></div>
+      <div class="flag-white"></div>
+      <div class="flag-blue"></div>
+      <div class="flag-red"></div>
+      <div class="flag-white"></div>
+      <div class="flag-blue"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <p class="header-logo">🌶️ Spice &amp; Rice Indian Grocery</p>
+      <p class="header-sub">Round Rock, TX &nbsp;·&nbsp; Online Ordering &amp; In-Store Pickup</p>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">&#127482;&#127480; Memorial Day Sale</div>
+      <h1 class="hero-headline">Honor &amp; Save Big<br>This Memorial Day</h1>
+      <p class="hero-subline">Up to 50% off your favorite Indian grocery essentials — this weekend only.</p>
+      <div class="hero-discount">Up to 50% OFF</div>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+
+      <!-- Greeting -->
+      <p class="greeting">Namaste &#127881;, {{first_name}}!</p>
+      <p class="intro">
+        This Memorial Day, we're honoring the long weekend with our biggest sale of the year.
+        Stock up on pantry staples, festival favorites, and everyday essentials —
+        at prices that make it easy to celebrate and save. Use code <strong>MEMORIAL50</strong>
+        at checkout and enjoy up to 50% off across hundreds of products.
+      </p>
+
+      <!-- Featured Deals -->
+      <p class="section-label">&#127881; Featured deals this weekend</p>
+      <table class="product-grid" role="presentation">
+        <tr>
+          <td class="product-cell">
+            <span class="product-emoji">🍚</span>
+            <p class="product-name">Daawat Basmati Rice 20lb</p>
+            <p class="product-cat">Rice &amp; Grains</p>
+            <span class="product-orig">$26.99</span>
+            <span class="product-sale">$13.49</span>
+            <div><span class="product-savings">50% OFF</span></div>
+          </td>
+          <td class="product-cell">
+            <span class="product-emoji">🫘</span>
+            <p class="product-name">Toor Dal 4lb</p>
+            <p class="product-cat">Lentils &amp; Pulses</p>
+            <span class="product-orig">$8.99</span>
+            <span class="product-sale">$5.39</span>
+            <div><span class="product-savings">40% OFF</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="product-cell">
+            <span class="product-emoji">🌾</span>
+            <p class="product-name">Aashirvaad Atta 10lb</p>
+            <p class="product-cat">Flours &amp; Rava</p>
+            <span class="product-orig">$12.99</span>
+            <span class="product-sale">$8.44</span>
+            <div><span class="product-savings">35% OFF</span></div>
+          </td>
+          <td class="product-cell">
+            <span class="product-emoji">🥨</span>
+            <p class="product-name">Haldiram's Bhujia 400g</p>
+            <p class="product-cat">Snacks</p>
+            <span class="product-orig">$4.99</span>
+            <span class="product-sale">$2.99</span>
+            <div><span class="product-savings">40% OFF</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="product-cell">
+            <span class="product-emoji">🫙</span>
+            <p class="product-name">Mother's Recipe Mango Pickle 500g</p>
+            <p class="product-cat">Pickles &amp; Chutneys</p>
+            <span class="product-orig">$5.49</span>
+            <span class="product-sale">$3.29</span>
+            <div><span class="product-savings">40% OFF</span></div>
+          </td>
+          <td class="product-cell">
+            <span class="product-emoji">☕</span>
+            <p class="product-name">Wagh Bakri Masala Chai 250g</p>
+            <p class="product-cat">Beverages</p>
+            <span class="product-orig">$5.99</span>
+            <span class="product-sale">$3.59</span>
+            <div><span class="product-savings">40% OFF</span></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Promo code -->
+      <div class="promo-box">
+        <p class="promo-label">Use code at checkout</p>
+        <p class="promo-code">MEMORIAL50</p>
+        <p class="promo-note">Valid May 24–27, 2026 &nbsp;·&nbsp; Min. order $40 &nbsp;·&nbsp; Online &amp; in-store</p>
+      </div>
+
+      <!-- CTA buttons -->
+      <table class="cta-table" role="presentation">
+        <tr>
+          <td style="width:50%; padding-right:6px;">
+            <a href="{{store_website}}/order?promo=MEMORIAL50" class="cta-primary">🛒 Order Online</a>
+          </td>
+          <td style="width:50%; padding-left:6px;">
+            <a href="{{store_website}}/pickup?promo=MEMORIAL50" class="cta-secondary">🏪 Schedule Pickup</a>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Info blocks -->
+      <table class="info-table" role="presentation">
+        <tr>
+          <td class="info-cell">
+            <span class="info-icon">🚚</span>
+            <p class="info-title">Free Delivery</p>
+            <p class="info-sub">Orders over $75</p>
+          </td>
+          <td class="info-cell">
+            <span class="info-icon">⏱️</span>
+            <p class="info-title">Same-Day Pickup</p>
+            <p class="info-sub">Ready in 2 hours</p>
+          </td>
+          <td class="info-cell">
+            <span class="info-icon">📅</span>
+            <p class="info-title">Sale Ends</p>
+            <p class="info-sub">May 27, midnight</p>
+          </td>
+        </tr>
+      </table>
+
+      <hr class="divider"/>
+      <p class="closing">Wishing you a peaceful and joyful Memorial Day from our family to yours. 🇺🇸</p>
+
+    </div><!-- /body -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <p class="footer-store">Spice &amp; Rice Indian Grocery</p>
+      <p class="footer-addr">
+        123 Main St, Round Rock, TX 78664 &nbsp;·&nbsp; (512) 555-0100<br>
+        Mon–Sun: 9am – 9pm CST
+      </p>
+      <div class="footer-links">
+        <a href="{{store_website}}">Visit Website</a>
+        <a href="{{store_website}}/deals">View All Deals</a>
+        <a href="{{store_website}}/contact">Contact Us</a>
+      </div>
+      <p class="footer-unsub">
+        You're receiving this because you subscribed to promotions from Spice &amp; Rice.
+        &nbsp;<a href="{{unsubscribe_url}}">Unsubscribe</a>
+      </p>
+    </div>
+
+  </div><!-- /email-container -->
+</div><!-- /email-wrapper -->
+
+</body>
+</html>

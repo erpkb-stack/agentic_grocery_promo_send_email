@@ -1,0 +1,8 @@
+first_name,last_name,email,phone,zip_code,preferred_language,order_preference
+Meera,Krishnan,meera.k@example.com,512-555-2001,78664,Tamil,delivery
+Rahul,Gupta,rahul.g@example.com,512-555-2002,78681,Hindi,both
+Sunita,Reddy,sunita.r@example.com,512-555-2003,78750,Telugu,pickup
+Imran,Sheikh,imran.s@example.com,512-555-2004,78660,Urdu,delivery
+Ananya,Bose,ananya.b@example.com,512-555-2005,78758,Bengali,both
+Vikram,Joshi,vikram.j@example.com,512-555-2006,78731,Marathi,pickup
+Deepa,Menon,deepa.m@example.com,512-555-2007,78745,Malayalam,delivery

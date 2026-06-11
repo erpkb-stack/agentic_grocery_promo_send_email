@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+{% block title %}AI Agent – Spice & Rice{% endblock %}
+{% block page_title %}🤖 AI Agent{% endblock %}
+{% block topbar_actions %}
+  <button class="btn-primary" onclick="runAgent()">▶ Run Agent Now</button>
+{% endblock %}
+
+{% block content %}
+
+<!-- Co-pilot -->
+<section class="copilot-box">
+  <h2>🤖 Co-pilot Mode — Describe Your Goal</h2>
+  <p>The agent will analyze your store data and return campaign suggestions without executing anything.</p>
+  <div class="copilot-input-row">
+    <input type="text" id="copilot-input" placeholder='e.g. "Run a Navratri fasting food sale targeting delivery customers"'/>
+    <button class="btn-primary" onclick="askCopilot()">Get Suggestions</button>
+  </div>
+  <div id="copilot-result" class="copilot-result hidden"></div>
+</section>
+
+<!-- Pending Recommendations -->
+{% if recommendations %}
+<section class="table-section">
+  <h2>📋 Pending AI Recommendations</h2>
+  {% for r in recommendations %}
+  <div class="rec-card">
+    <div class="rec-type">{{ r.recommendation_type }}</div>
+    <div class="rec-content">{{ r.content }}</div>
+    <div class="rec-actions">
+      <button class="btn-sm btn-primary" onclick="acceptRec({{ r.id }})">✅ Accept</button>
+      <button class="btn-sm btn-secondary" onclick="rejectRec({{ r.id }})">❌ Reject</button>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Agent Run History -->
+<section class="table-section">
+  <h2>📜 Agent Run History</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Run ID</th><th>Mode</th><th>Triggered By</th><th>Status</th><th>Campaigns</th><th>Tokens</th><th>Started</th><th>Detail</th></tr>
+    </thead>
+    <tbody>
+      {% for r in runs %}
+      <tr>
+        <td><code>{{ r.run_id[:8] }}…</code></td>
+        <td>{{ r.mode }}</td>
+        <td>{{ r.triggered_by }}</td>
+        <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+        <td>{{ r.campaigns_created }}</td>
+        <td>{{ r.total_tokens_used }}</td>
+        <td>{{ r.started_at.strftime('%b %d %H:%M') if r.started_at else '—' }}</td>
+        <td><a href="/agent/run/{{ r.run_id }}" class="btn-sm btn-secondary">View →</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="empty-row">No agent runs yet — click "Run Agent Now" to start</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function acceptRec(id) {
+  await fetch(`/api/agent/recommendations/${id}/accept`, { method: 'POST' });
+  location.reload();
+}
+async function rejectRec(id) {
+  await fetch(`/api/agent/recommendations/${id}/reject`, { method: 'POST' });
+  location.reload();
+}
+</script>
+{% endblock %}

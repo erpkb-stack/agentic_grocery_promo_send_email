@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% block title %}Analytics – Spice & Rice{% endblock %}
+{% block page_title %}📊 Analytics{% endblock %}
+
+{% block content %}
+<section class="table-section">
+  <h2>Campaign Performance</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Campaign</th><th>Sent</th><th>Opened</th><th>Open Rate</th><th>AI?</th><th>Sent At</th></tr>
+    </thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c.name }}</strong><br><small>{{ c.subject }}</small></td>
+        <td>{{ c.total_sent }}</td>
+        <td>{{ c.total_opened }}</td>
+        <td>
+          {% set rate = ((c.total_opened / c.total_sent * 100)|round(1)) if c.total_sent else 0 %}
+          <div class="open-rate-bar">
+            <div class="bar-fill" style="width:{{ [rate, 100]|min }}%"></div>
+            <span>{{ rate }}%</span>
+          </div>
+        </td>
+        <td>{{ "🤖" if c.ai_generated else "👤" }}</td>
+        <td>{{ c.sent_at.strftime('%b %d, %Y') if c.sent_at else '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty-row">No sent campaigns yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

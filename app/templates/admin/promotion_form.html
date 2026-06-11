@@ -1,0 +1,112 @@
+{% extends "admin/base.html" %}
+{% block title %}New Promotion – Spice & Rice{% endblock %}
+{% block page_title %}🏷️ New Promotion{% endblock %}
+{% block topbar_actions %}
+  <a href="/promotions" class="btn-secondary">← Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="form-card">
+
+  <!-- AI Suggestion -->
+  <div class="copilot-box" style="margin-bottom:28px;">
+    <h2>🤖 Ask AI to Build This Promotion</h2>
+    <p>Tell the agent what you want to promote and it will suggest discount, products and dates.</p>
+    <div class="copilot-input-row">
+      <input type="text" id="copilot-input" placeholder='e.g. "Clear Sabudana before Navratri ends"'/>
+      <button class="btn-primary" onclick="askCopilot()">Get Suggestions</button>
+    </div>
+    <div id="copilot-result" class="copilot-result hidden"></div>
+  </div>
+
+  <h2 style="margin-bottom:20px;">Promotion Details</h2>
+  <form id="promo-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Promotion Title *</label>
+        <input type="text" name="title" required placeholder="e.g. Diwali Dhamaka Sale"/>
+      </div>
+      <div class="form-group">
+        <label>Promo Code *</label>
+        <input type="text" name="promo_code" required placeholder="e.g. DIWALI20" style="text-transform:uppercase"/>
+      </div>
+      <div class="form-group">
+        <label>Discount Type</label>
+        <select name="discount_type" id="discount-type">
+          <option value="percent">Percentage (%)</option>
+          <option value="flat">Flat Amount ($)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Discount Value *</label>
+        <input type="number" name="discount_value" required min="1" step="0.01" placeholder="e.g. 15"/>
+      </div>
+      <div class="form-group">
+        <label>Start Date *</label>
+        <input type="date" name="start_date" required/>
+      </div>
+      <div class="form-group">
+        <label>End Date *</label>
+        <input type="date" name="end_date" required/>
+      </div>
+      <div class="form-group">
+        <label>Minimum Order Amount ($)</label>
+        <input type="number" name="min_order_amount" min="0" step="0.01" value="0" placeholder="0 = no minimum"/>
+      </div>
+      <div class="form-group">
+        <label>Filter by Category (optional)</label>
+        <select name="category_filter">
+          <option value="">All Products</option>
+          {% for cat in categories %}
+          <option value="{{ cat }}">{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Product picker -->
+    <div class="form-group" style="margin-top:20px;">
+      <label>Select Specific Products (optional — leave unchecked for all)</label>
+      <div class="product-picker">
+        {% for p in products %}
+        <label class="product-check">
+          <input type="checkbox" name="product_ids" value="{{ p.id }}"/>
+          <span>{{ p.name }} <small>${{ p.price }} · {{ p.category }}</small></span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-primary" onclick="savePromotion()">💾 Save Promotion</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function savePromotion() {
+  const form = document.getElementById('promo-form');
+  const fd = new FormData(form);
+  const data = {};
+  fd.forEach((v, k) => {
+    if (k === 'product_ids') {
+      if (!data.product_ids) data.product_ids = [];
+      data.product_ids.push(parseInt(v));
+    } else {
+      data[k] = v;
+    }
+  });
+  if (!data.product_ids) data.product_ids = [];
+  if (!data.title || !data.promo_code || !data.discount_value) {
+    alert('Title, Promo Code and Discount Value are required'); return;
+  }
+  const res = await fetch('/api/promotions/', {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
+  });
+  if (res.ok) { alert('✅ Promotion created!'); window.location = '/promotions'; }
+  else { const err = await res.json(); alert('Error: ' + JSON.stringify(err)); }
+}
+</script>
+{% endblock %}

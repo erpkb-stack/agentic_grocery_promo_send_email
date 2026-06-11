@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+{% block title %}Promotions – Spice & Rice{% endblock %}
+{% block page_title %}🏷️ Promotions{% endblock %}
+{% block topbar_actions %}
+  <a href="/promotions/new" class="btn-primary">+ New Promotion</a>
+{% endblock %}
+
+{% block content %}
+<section class="table-section">
+  <table class="data-table">
+    <thead>
+      <tr><th>Title</th><th>Code</th><th>Discount</th><th>Valid</th><th>Min Order</th><th>Status</th><th>AI?</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for p in promotions %}
+      <tr>
+        <td><strong>{{ p.title }}</strong></td>
+        <td><code class="promo-code">{{ p.promo_code }}</code></td>
+        <td>
+          {% if p.discount_type == 'percent' %}
+            <span class="discount-badge">{{ p.discount_value }}% OFF</span>
+          {% else %}
+            <span class="discount-badge">${{ p.discount_value }} OFF</span>
+          {% endif %}
+        </td>
+        <td>{{ p.start_date.strftime('%b %d') if p.start_date else '—' }} → {{ p.end_date.strftime('%b %d, %Y') if p.end_date else '—' }}</td>
+        <td>${{ p.min_order_amount }}</td>
+        <td><span class="badge {{ 'badge-sent' if p.is_active else 'badge-failed' }}">{{ 'Active' if p.is_active else 'Inactive' }}</span></td>
+        <td>{{ "🤖" if p.ai_generated else "👤" }}</td>
+        <td>
+          {% if not p.is_active %}
+          <button class="btn-sm btn-primary" onclick="activatePromo({{ p.id }})">Activate</button>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="empty-row">No promotions yet — <a href="/promotions/new">create one</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function activatePromo(id) {
+  await fetch(`/api/promotions/${id}/activate`, { method: 'POST' });
+  location.reload();
+}
+</script>
+{% endblock %}

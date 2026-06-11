@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% block title %}Products – Spice & Rice{% endblock %}
+{% block page_title %}📦 Products{% endblock %}
+{% block topbar_actions %}
+  <a href="/products/new" class="btn-primary">+ Add Product</a>
+{% endblock %}
+
+{% block content %}
+<!-- Category filter tabs -->
+<div class="tab-bar">
+  <button class="tab active" onclick="filterCat('all', this)">All</button>
+  {% for cat in categories %}
+  <button class="tab" onclick="filterCat('{{ cat }}', this)">{{ cat }}</button>
+  {% endfor %}
+</div>
+
+<section class="table-section">
+  <table class="data-table" id="products-table">
+    <thead>
+      <tr><th>Name</th><th>Category</th><th>SKU</th><th>Unit</th><th>Price</th><th>Cost</th><th>Stock</th><th>AI Pick?</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr data-category="{{ p.category }}">
+        <td>
+          <strong>{{ p.name }}</strong>
+          {% if p.name_hindi %}<br><small style="color:#888">{{ p.name_hindi }}</small>{% endif %}
+          {% if p.festival_tags %}<br>{% for tag in p.festival_tags.split(',') %}<span class="tag">{{ tag.strip() }}</span>{% endfor %}{% endif %}
+        </td>
+        <td>{{ p.category }}</td>
+        <td><code>{{ p.sku }}</code></td>
+        <td>{{ p.unit }}</td>
+        <td>${{ p.price }}</td>
+        <td>${{ p.cost_price or '—' }}</td>
+        <td>
+          <span class="stock {{ 'stock-low' if p.stock_quantity <= 20 else 'stock-ok' }}">
+            {{ p.stock_quantity }}
+          </span>
+        </td>
+        <td>{{ "🤖 " + p.ai_reason[:30] + "…" if p.ai_recommended and p.ai_reason else ("🤖" if p.ai_recommended else "") }}</td>
+        <td>
+          <button class="btn-sm btn-secondary" onclick="deleteProduct({{ p.id }})">🗑</button>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9" class="empty-row">No products — <a href="/products/new">add your first</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterCat(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#products-table tbody tr[data-category]').forEach(row => {
+    row.style.display = (cat === 'all' || row.dataset.category === cat) ? '' : 'none';
+  });
+}
+async function deleteProduct(id) {
+  if (!confirm('Remove this product?')) return;
+  await fetch(`/api/products/${id}`, { method: 'DELETE' });
+  location.reload();
+}
+</script>
+{% endblock %}

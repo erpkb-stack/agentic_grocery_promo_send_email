@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block title %}Campaigns – Spice & Rice{% endblock %}
+{% block page_title %}📧 Email Campaigns{% endblock %}
+{% block topbar_actions %}
+  <a href="/campaigns/new" class="btn-primary">+ New Campaign</a>
+{% endblock %}
+
+{% block content %}
+<section class="table-section">
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>Subject</th><th>Status</th><th>Audience</th><th>Sent</th><th>Opened</th><th>Open %</th><th>AI?</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c.name }}</strong></td>
+        <td>{{ c.subject }}</td>
+        <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td>
+        <td>{{ c.target_audience }}</td>
+        <td>{{ c.total_sent }}</td>
+        <td>{{ c.total_opened }}</td>
+        <td>{{ ((c.total_opened / c.total_sent * 100)|round(1)) if c.total_sent else 0 }}%</td>
+        <td>{{ "🤖" if c.ai_generated else "👤" }}</td>
+        <td>
+          {% if c.status == 'draft' %}
+            <button class="btn-sm btn-primary" onclick="sendCampaign({{ c.id }})">Send Now</button>
+          {% endif %}
+          {% if c.status == 'sent' %}
+            <a href="/analytics?campaign={{ c.id }}" class="btn-sm btn-secondary">Stats</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9" class="empty-row">No campaigns yet — <a href="/campaigns/new">create your first</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function sendCampaign(id) {
+  if (!confirm('Send this campaign now to all subscribers?')) return;
+  const res = await fetch(`/api/campaigns/${id}/send`, { method: 'POST' });
+  const data = await res.json();
+  alert(`✅ Sent: ${data.sent} | Failed: ${data.failed}`);
+  location.reload();
+}
+</script>
+{% endblock %}
